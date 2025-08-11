@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pretty To-Do List 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-pink">
+    <!-- Floating decorations -->
+    <div class="floating-elements"></div>
+    
+    <!-- Header with stats -->
+    <header class="app-header">
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-value" id="totalPoints">0</span>
+                <span class="stat-label">Points</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-value" id="streak">0</span>
+                <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">✅</span>
+                <span class="stat-value" id="completedToday">0</span>
+                <span class="stat-label">Done Today</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="app-title">
+                <span class="greeting" id="greeting">Hello Beautiful</span>
+                <span class="sparkle">✨</span>
+            </h1>
+            <p class="motivational-quote" id="quote">✨ You're doing amazing today! ✨</p>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="theme-switcher">
+            <button class="theme-btn" data-theme="pink" title="Pink Dreams">🌸</button>
+            <button class="theme-btn" data-theme="purple" title="Lavender Fields">💜</button>
+            <button class="theme-btn" data-theme="blue" title="Ocean Breeze">💙</button>
+            <button class="theme-btn" data-theme="mint" title="Mint Chocolate">🍃</button>
+            <button class="theme-btn" data-theme="sunset" title="Sunset Glow">🌅</button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="all">All Tasks</button>
+            <button class="category-tab" data-category="personal">💕 Personal</button>
+            <button class="category-tab" data-category="work">💼 Work</button>
+            <button class="category-tab" data-category="shopping">🛍️ Shopping</button>
+            <button class="category-tab" data-category="selfcare">🌸 Self-Care</button>
+        </div>
+
+        <!-- Add Task Section -->
+        <div class="add-task-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="What magical thing will you do today? ✨">
+                <button id="voiceBtn" class="voice-btn" title="Voice Input">🎤</button>
+            </div>
+            
+            <div class="task-options">
+                <select id="categorySelect" class="option-select">
+                    <option value="personal">💕 Personal</option>
+                    <option value="work">💼 Work</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="selfcare">🌸 Self-Care</option>
+                </select>
+                
+                <select id="prioritySelect" class="option-select">
+                    <option value="low">🌸 Low Priority</option>
+                    <option value="medium">💕 Medium Priority</option>
+                    <option value="high">⭐ High Priority</option>
+                </select>
+                
+                <input type="date" id="dueDateInput" class="date-input">
+                
+                <button id="addBtn" class="add-btn">Add Task 💕</button>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter">
+            <input type="text" id="searchInput" placeholder="Search tasks... 🔍" class="search-input">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="today">Today</button>
+                <button class="filter-btn" data-filter="week">This Week</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>Today's Progress</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-flowers"></div>
+            </div>
+        </div>
+
+        <!-- Todo List -->
+        <ul class="todo-list" id="todoList"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🌈</div>
+            <p>No tasks yet! Let's add something wonderful to do!</p>
+            <button class="suggestion-btn" onclick="showSuggestions()">Get Suggestions 💡</button>
+        </div>
+
+        <!-- Pomodoro Timer -->
+        <div class="pomodoro-widget">
+            <h3>Focus Timer 🍅</h3>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+                <button onclick="startPomodoro()" class="timer-btn">Start</button>
+                <button onclick="pausePomodoro()" class="timer-btn">Pause</button>
+                <button onclick="resetPomodoro()" class="timer-btn">Reset</button>
+            </div>
+        </div>
+
+        <!-- Daily Affirmation Modal -->
+        <div class="modal" id="affirmationModal">
+            <div class="modal-content">
+                <h2>Your Daily Affirmation 💕</h2>
+                <p class="affirmation-text" id="affirmationText"></p>
+                <button onclick="closeAffirmation()" class="modal-btn">I'm Ready to Shine! ✨</button>
+            </div>
+        </div>
+
+        <!-- Achievement Popup -->
+        <div class="achievement-popup" id="achievementPopup">
+            <div class="achievement-icon">🏆</div>
+            <h3 class="achievement-title">Achievement Unlocked!</h3>
+            <p class="achievement-text"></p>
+        </div>
+
+        <!-- Confetti Container -->
+        <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+
+    <!-- Footer with Mini Features -->
+    <footer class="app-footer">
+        <button onclick="exportTasks()" class="footer-btn">📥 Export</button>
+        <button onclick="showStats()" class="footer-btn">📊 Stats</button>
+        <button onclick="toggleDarkMode()" class="footer-btn">🌙 Dark</button>
+        <button onclick="showRewards()" class="footer-btn">🎁 Rewards</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

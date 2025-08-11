@@ -1,0 +1,99 @@
+:root {
+    --primary-color: #ff6b9d;
+    --secondary-bg: #ffeef8;
+    --gradient: linear-gradient(135deg, #ff6b9d, #ffc0cb);
+    --border-color: #ffc0cb;
+    --shadow-color: rgba(255, 107, 157, 0.15);
+    --text-secondary: #b48ca7;
+    --background: #ffeef8;
+}
+
+body.theme-pink {
+    --primary-color: #ff6b9d;
+    --secondary-bg: #ffeef8;
+    --gradient: linear-gradient(135deg, #ff6b9d, #ffc0cb);
+    --border-color: #ffc0cb;
+    --shadow-color: rgba(255, 107, 157, 0.15);
+    --text-secondary: #b48ca7;
+    --background: #ffeef8;
+}
+
+body.theme-purple {
+    --primary-color: #b48ca7;
+    --secondary-bg: #f3e6fa;
+    --gradient: linear-gradient(135deg, #b48ca7, #e0bbff);
+    --border-color: #e0bbff;
+    --shadow-color: rgba(180, 140, 167, 0.15);
+    --text-secondary: #7c5e99;
+    --background: #f3e6fa;
+}
+
+body.theme-blue {
+    --primary-color: #6bcaff;
+    --secondary-bg: #e6f7ff;
+    --gradient: linear-gradient(135deg, #6bcaff, #b3e0ff);
+    --border-color: #b3e0ff;
+    --shadow-color: rgba(107, 202, 255, 0.15);
+    --text-secondary: #5e99b4;
+    --background: #e6f7ff;
+}
+
+body.theme-mint {
+    --primary-color: #6bffb3;
+    --secondary-bg: #e6fff7;
+    --gradient: linear-gradient(135deg, #6bffb3, #b3ffe0);
+    --border-color: #b3ffe0;
+    --shadow-color: rgba(107, 255, 179, 0.15);
+    --text-secondary: #5eb48c;
+    --background: #e6fff7;
+}
+
+body.theme-sunset {
+    --primary-color: #ffb36b;
+    --secondary-bg: #fff5e6;
+    --gradient: linear-gradient(135deg, #ffb36b, #ffd6b3);
+    --border-color: #ffd6b3;
+    --shadow-color: rgba(255, 179, 107, 0.15);
+    --text-secondary: #b48c5e;
+    --background: #fff5e6;
+}
+
+/* Dark mode */
+body.dark-mode {
+    --primary-color: #ff6b9d;
+    --secondary-bg: #2d2233;
+    --gradient: linear-gradient(135deg, #ff6b9d, #b48ca7);
+    --border-color: #b48ca7;
+    --shadow-color: rgba(255, 107, 157, 0.15);
+    --text-secondary: #ffeef8;
+    --background: #1a1420;
+    background: var(--background) !important;
+    color: #fff;
+}
+
+body.dark-mode .container,
+body.dark-mode .app-header {
+    background: rgba(40, 30, 50, 0.95);
+    color: #fff;
+}
+
+body.dark-mode .category-tab,
+body.dark-mode .filter-btn,
+body.dark-mode .option-select,
+body.dark-mode .date-input,
+body.dark-mode .search-input {
+    background: #2d2233;
+    color: #fff;
+    border-color: #b48ca7;
+}
+
+body.dark-mode .todo-item {
+    background: #2d2233;
+    color: #fff;
+}
+
+body.dark-mode .add-btn,
+body.dark-mode .theme-btn,
+body.dark-mode .voice-btn {
+    color: #fff;
+}
